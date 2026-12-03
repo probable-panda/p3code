@@ -41,7 +41,7 @@ export function NeedsYou({
       style={{ paddingBottom: Math.max(insets.bottom, 8) }}
     >
       <Button
-        label={gt("Needs you · {count}", { count: threads.length })}
+        label={gt`Needs you · ${{ count: threads.length }}`}
         onPress={() => setOpen(true)}
         fullWidth
       />
@@ -57,9 +57,9 @@ export function NeedsYou({
         >
           <View className="mb-4 flex-row items-center justify-between">
             <AppText accessibilityRole="header" className="text-lg font-t3-semibold">
-              {gt("Waiting for your answer")}
+              {gt`Waiting for your answer`}
             </AppText>
-            <Button label={gt("Close")} tone="text" onPress={() => setOpen(false)} />
+            <Button label={gt`Close`} tone="text" onPress={() => setOpen(false)} />
           </View>
           <ScrollView>
             {threads.map((thread) => {
@@ -77,10 +77,10 @@ export function NeedsYou({
                     onSelectThread(thread);
                   }}
                 >
-                  <AppText numberOfLines={2}>{thread.title || gt("Untitled thread")}</AppText>
+                  <AppText numberOfLines={2}>{thread.title || gt`Untitled thread`}</AppText>
                   <AppText className="text-xs text-foreground-muted">
-                    {project?.title ?? gt("Project")} ·{" "}
-                    {catalog.entries.get(thread.environmentId)?.target.label ?? gt("Environment")}
+                    {project?.title ?? gt`Project`} ·{" "}
+                    {catalog.entries.get(thread.environmentId)?.target.label ?? gt`Environment`}
                   </AppText>
                 </Pressable>
               );

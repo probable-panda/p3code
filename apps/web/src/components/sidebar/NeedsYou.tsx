@@ -34,17 +34,15 @@ export function NeedsYou({ compact = false }: { compact?: boolean }) {
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         render={<Button variant="outline" size={compact ? "icon-tiny" : "sm"} />}
-        aria-label={gt("Needs you: {count} threads waiting for an answer", {
-          count: threads.length,
-        })}
+        aria-label={gt`Needs you: ${{ count: threads.length }} threads waiting for an answer`}
       >
         {!compact && <MessageCircleQuestionIcon />}
         <span aria-live="polite">
-          {compact ? threads.length : gt("Needs you · {count}", { count: threads.length })}
+          {compact ? threads.length : gt`Needs you · ${{ count: threads.length }}`}
         </span>
       </PopoverTrigger>
       <PopoverPopup width="md" padding="compact" align="start">
-        <p className="mb-2 text-sm font-medium">{gt("Waiting for your answer")}</p>
+        <p className="mb-2 text-sm font-medium">{gt`Waiting for your answer`}</p>
         <div className="max-h-80 overflow-y-auto">
           {threads.map((thread) => {
             const project = projects.find(
@@ -66,11 +64,11 @@ export function NeedsYou({ compact = false }: { compact?: boolean }) {
                 }}
               >
                 <span className="w-full truncate text-sm">
-                  {thread.title || gt("Untitled thread")}
+                  {thread.title || gt`Untitled thread`}
                 </span>
                 <span className="w-full truncate text-xs text-muted-foreground">
-                  {project?.title ?? gt("Project")} ·{" "}
-                  {catalog.entries.get(thread.environmentId)?.target.label ?? gt("Environment")}
+                  {project?.title ?? gt`Project`} ·{" "}
+                  {catalog.entries.get(thread.environmentId)?.target.label ?? gt`Environment`}
                 </span>
               </button>
             );

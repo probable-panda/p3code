@@ -18,13 +18,11 @@ export function AgentTerminalAccessSwitch({ threadRef }: { readonly threadRef: S
   if (config?.environment.capabilities.agentTerminalAccess !== true) return null;
   return (
     <label className="flex shrink-0 items-center justify-between gap-3 border-b border-border/80 px-3 py-1.5 text-xs text-muted-foreground">
-      <span>{gt("Agent terminal access")}</span>
+      <span>{gt`Agent terminal access`}</span>
       <Switch
         size="sm"
-        aria-label={gt("Agent terminal access")}
-        aria-description={gt(
-          "Allow this thread's agent to read output and send input. Turn off to block further access immediately.",
-        )}
+        aria-label={gt`Agent terminal access`}
+        aria-description={gt`Allow this thread's agent to read output and send input. Turn off to block further access immediately.`}
         checked={settings?.threadAgentTerminalAccess[threadRef.threadId] === true}
         disabled={!canEdit || settings === undefined || saving}
         onCheckedChange={async (enabled) => {
