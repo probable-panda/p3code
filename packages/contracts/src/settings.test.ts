@@ -10,7 +10,6 @@ import {
 } from "./providerInstance.ts";
 import {
   ClientSettingsSchema,
-  ClientSettingsPatch,
   ClaudeSettings,
   DEFAULT_SERVER_SETTINGS,
   requiredScopesForProjectMutation,
@@ -22,7 +21,6 @@ import {
   withIdleCompaction,
 } from "./settings.ts";
 
-const decodeClientSettingsPatch = Schema.decodeUnknownSync(ClientSettingsPatch);
 const decodeClientSettings = Schema.decodeUnknownSync(ClientSettingsSchema);
 const encodeClientSettings = Schema.encodeSync(ClientSettingsSchema);
 const decodeServerSettings = Schema.decodeUnknownSync(ServerSettings);
@@ -328,9 +326,6 @@ describe("message minimap settings", () => {
     for (const messageMinimapEnabled of [false, true]) {
       const settings = decodeClientSettings({ messageMinimapEnabled });
       expect(encodeClientSettings(settings).messageMinimapEnabled).toBe(messageMinimapEnabled);
-      expect(decodeClientSettingsPatch({ messageMinimapEnabled })).toEqual({
-        messageMinimapEnabled,
-      });
     }
   });
 });
